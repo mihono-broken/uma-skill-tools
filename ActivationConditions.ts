@@ -398,7 +398,7 @@ function orderOutFilter(rate: number) {
 	running_style_count_sashi_otherself, running_style_count_senko_otherself, running_style_equal_popularity_one,
 	running_style_temptation_opponent_count_nige, running_style_temptation_opponent_count_oikomi, running_style_temptation_opponent_count_sashi,
 	running_style_temptation_opponent_count_senko, same_skill_horse_count, season, slope, straight_front_type, straight_random, temptation_count,
-	temptation_count_behind, temptation_count_infront, track_id, up_slope_random, weather
+	temptation_opponent_count_behind, temptation_opponent_count_infront, track_id, up_slope_random, weather
 */
 
 export const Conditions: {[cond: string]: Condition} = Object.freeze({
@@ -1066,8 +1066,9 @@ export const Conditions: {[cond: string]: Condition} = Object.freeze({
 			return [regions, (s: RaceState) => +s.hasBeenRushed == n] as [RegionList, DynamicCondition];
 		}
 	}),
-	temptation_count_behind: noopSectionRandom(2,9),
-	temptation_count_infront: noopSectionRandom(2,9),
+	// ANCHOR: temptation-opponent-count-mock
+	temptation_opponent_count_behind: noopSectionRandom(2,9),
+	temptation_opponent_count_infront: noopSectionRandom(2,9),
 	time: valueFilter((_0: CourseData, _1: HorseParameters, extra: RaceParameters) => extra.time),
 	track_id: valueFilter((course: CourseData, _: HorseParameters, extra: RaceParameters) => course.raceTrackId),
 	up_slope_random: random({

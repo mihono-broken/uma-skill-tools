@@ -55,7 +55,7 @@ This engine's `accumulatetime` handling (`ActivationConditions.ts`) statically t
 
 ## Downhill mode and kakari (Rushed) are implemented
 
-Downhill speedup mode and kakari (掛かり, called "Rushed" in Global) are both implemented (`downhillCheck()`/`isDownhillMode` in `RaceSolver.ts`, wisdom-gated per a `WizStat * 0.04%` roll; `isRushed`/`rushedSection` for kakari, covering a 2–9 section range with a 自制心 skill exception). The skill-condition layer is wired to this state too — `is_temptation`/`temptation_count` read real `isRushed`/`hasBeenRushed` values instead of no-op'ing. A related naming bug is also fixed: 4 skills use a condition literally named `running_style_temptation_opponent_count_*`, which used to be registered without "opponent" — that mismatch crashed skill-build for any of those 4; renamed to match, still a mocked value pending real multi-uma opponent tracking.
+Downhill speedup mode and kakari (掛かり, called "Rushed" in Global) are both implemented (`downhillCheck()`/`isDownhillMode` in `RaceSolver.ts`, wisdom-gated per a `WizStat * 0.04%` roll; `isRushed`/`rushedSection` for kakari, covering a 2–9 section range with a 自制心 skill exception). The skill-condition layer is wired to this state too — `is_temptation`/`temptation_count` read real `isRushed`/`hasBeenRushed` values instead of no-op'ing. A related naming bug is also fixed: 4 skills use a condition literally named `running_style_temptation_opponent_count_*`, which used to be registered without "opponent" — that mismatch crashed skill-build for any of those 4; renamed to match, still a mocked value pending real multi-uma opponent tracking. `temptation_opponent_count_behind`/`_infront` (*Trick*, *Trick and Treat*) had the same mismatch and the same fix.
 
 ## Unknown skill conditions now fail loudly, by name
 
@@ -73,7 +73,7 @@ caller explicitly asks for it (uma-tools' Course Chart, and the `basinnhyou.ts` 
 descended from); the real
 dynamic check above remains the default for every other caller.
 
-Eighteen condition names used by shipped skills remain unregistered and will still throw the new named `ParseError`: three that ship on Global too — `temptation_opponent_count_behind`/`temptation_opponent_count_infront` and `is_other_character_activate_advantage_skill` — plus fifteen JP-only names (`fan_count`, `furlong`, `is_abroad`, `is_activate_heal_skill`, `is_exist_skill_id`, `is_goodstart`, `is_popularity_top_character_activate_advantage_skill`, `is_used_skill_id_with_detail_one`, `near_infront_count`, `phase_first_half_straight_random`, `phase_laterhalf`, `phase_latter_half_straight_random`, `run_at_full_speed_random`, `succession_skill_count`, `up_slope_random_later_half` — the last four newly observed in this refresh's `master_jp.mdb`, tracked in plans' SKL-24).
+Sixteen condition names used by shipped skills remain unregistered and will still throw the new named `ParseError`: one that ships on Global too — `is_other_character_activate_advantage_skill` — plus fifteen JP-only names (`fan_count`, `furlong`, `is_abroad`, `is_activate_heal_skill`, `is_exist_skill_id`, `is_goodstart`, `is_popularity_top_character_activate_advantage_skill`, `is_used_skill_id_with_detail_one`, `near_infront_count`, `phase_first_half_straight_random`, `phase_laterhalf`, `phase_latter_half_straight_random`, `run_at_full_speed_random`, `succession_skill_count`, `up_slope_random_later_half` — the last four newly observed in this refresh's `master_jp.mdb`, tracked in plans' SKL-24).
 
 ## Scaling effects
 

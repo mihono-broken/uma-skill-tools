@@ -157,7 +157,7 @@ export function Race({maxSamples = 200, maxPreSkills = 30, maxSut = 30}: {maxSam
 // filter above can't exhaustively probe (course x strategy x order-info is a combinatorially large
 // space; the filter only probes course 10101 across all five strategies). When such a skill's
 // precondition happens to match the course/horse/order-info a generated RaceParams actually carries,
-// ConditionParser throws its documented, intentional named error for one of the 18 still-unregistered
+// ConditionParser throws its documented, intentional named error for one of the 16 still-unregistered
 // condition names (see README.md's "Unknown skill conditions now fail loudly, by name" section) --
 // e.g. skill 901451 (is_goodstart, gated to Senkou/Oikomi) or skill 113401211
 // (is_popularity_top_character_activate_advantage_skill, gated to distance_type 3/4). That's a known,

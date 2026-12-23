@@ -72,7 +72,7 @@ describe('addOpponentDebuff', () => {
 		expect(clean.hp - hit.hp).toBeCloseTo(clean.maxHp * 0.03, 4);
 	});
 
-	test('a debuff using an unregistered caster condition does not throw', () => {
+	test('a debuff gated on a mocked caster condition does not throw', () => {
 		expect(() => runOnce(['200771'])).not.toThrow();   // temptation_opponent_count_behind
 	});
 

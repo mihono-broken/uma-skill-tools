@@ -39,7 +39,7 @@ describe('victimSafeCondition', () => {
 		expect(victimSafeCondition('running_style==3&phase_random==2&order_rate>50'))
 			.toBe('phase_random==2');                                 // All-Seeing Eyes
 		expect(victimSafeCondition('phase==1&order_rate<=50&temptation_opponent_count_behind>=1'))
-			.toBe('phase==1');                                        // Trick (Front), unregistered term
+			.toBe('phase==1');                                        // Trick (Front), caster-only term
 		expect(victimSafeCondition('running_style_count_nige_otherself>=1&phase_random==0&accumulatetime>=5'))
 			.toBe('running_style_count_nige_otherself>=1&phase_random==0&accumulatetime>=5'); // Subdued Front Runners: victim-safe, kept
 	});
